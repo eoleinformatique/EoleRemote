@@ -2,6 +2,12 @@
 
 Eole Remote est le logiciel d’assistance à distance d’Eole Informatique pour Windows. Il permet à un technicien de voir votre écran et, avec votre autorisation, de prendre la main sur votre ordinateur pour vous aider à résoudre un problème.
 
+## Installation
+
+**[Télécharger Eole Remote pour Windows 64 bits](https://github.com/eoleinformatique/EoleRemote/releases/latest/download/EoleRemote_Setup.exe)**
+
+Pour une première installation ou une migration depuis la série 1.4, ouvrez le fichier `EoleRemote_Setup.exe` et suivez les instructions de Windows. Si vous utilisez déjà Eole Remote 1.5.5, vous pouvez rechercher les mises à jour dans **Paramètres → À propos**.
+
 ## Recevoir une assistance
 
 1. Ouvrez Eole Remote sur votre ordinateur.
@@ -10,7 +16,7 @@ Eole Remote est le logiciel d’assistance à distance d’Eole Informatique pou
 
 Ne communiquez jamais vos codes d’accès à une personne qui vous contacte à l’improviste.
 
-## Téléchargement
+## Versions précédentes
 
 Retrouvez les versions publiées pour Windows sur la [page de téléchargement d’Eole Remote](https://github.com/eoleinformatique/EoleRemote/releases).
 
