@@ -8,6 +8,7 @@ on:
     - cron: '27 6 * * *'
 permissions:
   issues: write
+  contents: write
 concurrency: surveillance-rustdesk
 jobs:
   verifier:
@@ -17,15 +18,26 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       BASE: 1.4.6
     steps:
-      - name: Comparer la version stable et ouvrir un seul ticket par version
+      - name: Préparer un brouillon Eole pour chaque nouvelle version stable
         shell: bash
         run: |
           set -euo pipefail
           tag=$(gh api repos/rustdesk/rustdesk/releases/latest --jq .tag_name)
           [[ "$tag" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+$ ]]
           if ! dpkg --compare-versions "${tag#v}" gt "$BASE"; then exit 0; fi
+          stable=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.draft == false and .prerelease == false) | .tag_name' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$' | sort -Vr | head -n 1 || true)
+          if [[ -n "$stable" ]]; then
+            base=${stable%.*}
+            if ! dpkg --compare-versions "${tag#v}" gt "${base#v}"; then exit 0; fi
+          fi
+          version="${tag#v}.1"
+          releases=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')
+          if ! grep -Fxq "v$version" <<< "$releases"; then
+            gh release create "v$version" --repo "$GITHUB_REPOSITORY" --target main --draft \
+              --title "Eole Remote $version" --notes "Eole Remote pour Windows, basé sur RustDesk ${tag#v}."
+          fi
           title="Examiner RustDesk $tag pour Eole Remote"
           titles=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=all&per_page=100" --jq '.[].title')
           if grep -Fxq "$title" <<< "$titles"; then exit 0; fi
           gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" \
-            --body "Base Eole $BASE. Examiner https://github.com/rustdesk/rustdesk/releases/tag/$tag et suivre les contrôles du README avant toute diffusion."
+            --body "Examiner https://github.com/rustdesk/rustdesk/releases/tag/$tag avant validation de la version Eole $version."
