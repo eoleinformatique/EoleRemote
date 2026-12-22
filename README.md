@@ -1,18 +1,17 @@
 ﻿# Eole Remote
 
-Client Windows personnalisé par Eole Informatique à partir de [RustDesk](https://github.com/rustdesk/rustdesk).
+Eole Remote est le logiciel d’assistance à distance d’Eole Informatique pour Windows. Il permet à un technicien de voir votre écran et, avec votre autorisation, de prendre la main sur votre ordinateur pour vous aider à résoudre un problème.
 
-## Suivi des versions
+## Recevoir une assistance
 
-La base actuelle est RustDesk 1.4.6. Chaque jour, GitHub Actions compare cette base à la dernière version stable officielle et ouvre un ticket pour chaque nouvelle version détectée. La vérification peut aussi être lancée depuis l’onglet Actions.
+1. Ouvrez Eole Remote sur votre ordinateur.
+2. Communiquez l’identifiant affiché au technicien que vous avez contacté.
+3. Vérifiez la demande de connexion avant de l’accepter. Vous pouvez interrompre la session à tout moment.
 
-## Avant de publier une version stable
+Ne communiquez jamais vos codes d’accès à une personne qui vous contacte à l’improviste.
 
-1. Examiner les changements officiels et intégrer les correctifs dans une branche de test.
-2. Vérifier le logo, le nom Eole Informatique, les réglages de connexion et le verrouillage de l’onglet Réseau.
-3. Compiler le client Windows et tester une migration sur des postes pilotes Windows 10 et 11. Contrôler la conservation de l’identifiant, des préférences et de l’accès sans surveillance.
-4. Tester une connexion en cours, le redémarrage du service, une panne de mise à jour et la restauration de la version précédente.
-5. Fournir les sources correspondantes, les instructions de compilation et les mentions de licence [AGPL-3.0](https://github.com/rustdesk/rustdesk/blob/1.4.6/LICENCE).
-6. Après validation, publier le paquet Eole et son manifeste signé dans une version stable GitHub Releases.
+## Téléchargement
 
-La détection d’une nouvelle version officielle ne déclenche aucune installation. Aucun paquet stable Eole n’est encore proposé ici.
+Retrouvez les versions publiées pour Windows sur la [page de téléchargement d’Eole Remote](https://github.com/eoleinformatique/EoleRemote/releases).
+
+Eole Remote est basé sur [RustDesk](https://github.com/rustdesk/rustdesk), sous licence [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html).
